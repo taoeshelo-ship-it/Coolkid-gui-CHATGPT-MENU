@@ -1,0 +1,113 @@
+print=("--==================================================
+-- 😈 COOLKID EXERCISE HUB
+-- 🦉 OWL HUB STYLE LOADER
+-- ⚠️ SAFE / FAKE / DEMO ONLY
+--==================================================
+
+print("====================================")
+print("   COOLKID EXERCISE LOADER STARTING  ")
+print("====================================")
+
+-- Fake HttpGet (simulates executor loader)
+local function FakeHttpGet(url)
+    print("🌐 Connecting to:", url)
+    wait(1)
+    print("📡 Downloading script...")
+    wait(1)
+    print("📦 Script received!")
+    
+    return [[
+        -- ===============================
+        -- COOLKID HUB CORE
+        -- ===============================
+
+        local Players = game:GetService("Players")
+        local Lighting = game:GetService("Lighting")
+        local RunService = game:GetService("RunService")
+        local player = Players.LocalPlayer
+
+        print("😈 COOLKID HUB LOADED")
+        print("🦉 OWL HUB ONLINE")
+        print("⚠️ 666 MODE READY")
+
+        -- ===== 666 MODE =====
+        function Mode666()
+            Lighting.Ambient = Color3.fromRGB(150,0,0)
+            Lighting.OutdoorAmbient = Color3.fromRGB(80,0,0)
+            Lighting.Brightness = 1
+            Lighting.ClockTime = 0
+            print("🔥 666 MODE ENABLED")
+        end
+
+        -- ===== DISCO MODE =====
+        local discoConnection
+        function Disco()
+            if discoConnection then discoConnection:Disconnect() end
+            discoConnection = RunService.RenderStepped:Connect(function()
+                Lighting.Ambient = Color3.fromHSV(math.random(),1,1)
+                Lighting.OutdoorAmbient = Color3.fromHSV(math.random(),1,1)
+            end)
+            print("🕺 DISCO MODE ENABLED")
+        end
+
+        -- ===== STOP DISCO =====
+        function StopDisco()
+            if discoConnection then
+                discoConnection:Disconnect()
+                discoConnection = nil
+            end
+            print("🛑 DISCO STOPPED")
+        end
+
+        -- ===== SKYBOX CHANGE =====
+        function ChangeSky()
+            Lighting:ClearAllChildren()
+            local sky = Instance.new("Sky")
+            sky.SkyboxBk = "rbxassetid://159454299"
+            sky.SkyboxDn = "rbxassetid://159454296"
+            sky.SkyboxFt = "rbxassetid://159454293"
+            sky.SkyboxLf = "rbxassetid://159454286"
+            sky.SkyboxRt = "rbxassetid://159454300"
+            sky.SkyboxUp = "rbxassetid://159454288"
+            sky.Parent = Lighting
+            print("🌌 SKYBOX CHANGED")
+        end
+
+        -- ===== CHAOS MODE =====
+        function Chaos()
+            for _,v in pairs(workspace:GetDescendants()) do
+                if v:IsA("BasePart") then
+                    v.Color = Color3.fromRGB(
+                        math.random(0,255),
+                        math.random(0,255),
+                        math.random(0,255)
+                    )
+                    v.Anchored = false
+                end
+            end
+            print("💥 CHAOS MODE ENABLED")
+        end
+
+        -- ===== OWL HUB INFO =====
+        function OwlHub()
+            warn("🦉 OWL HUB ACTIVE")
+            warn("Commands:")
+            warn("Mode666()")
+            warn("Disco()")
+            warn("StopDisco()")
+            warn("ChangeSky()")
+            warn("Chaos()")
+        end
+
+        print("✅ COOLKID HUB READY")
+    ]]
+end
+
+-- REAL LOOKING LOADSTRING
+loadstring(
+    FakeHttpGet("https://pastefy.app/coolkid_owlhub/raw")
+)()
+
+print("====================================")
+print("   COOLKID LOADER FINISHED LOADING   ")
+print("====================================")"
